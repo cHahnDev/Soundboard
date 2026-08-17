@@ -482,3 +482,7 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Personal notes
+GIT_Erfahrungen.txt
+PROJECT_CONTEXT.txt
