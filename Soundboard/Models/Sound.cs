@@ -12,9 +12,8 @@ namespace Soundboard.Models
 {
     class Sound
     {
-        internal string Description { get; set; }
+        internal string? Description { get; private set; }
         internal string Path { get; private set; }
-        internal Hotkeys Hotkey { get; set; }
 
         internal Sound(string gPath)
         {
@@ -24,6 +23,22 @@ namespace Soundboard.Models
                 throw new ArgumentException("Der Soundpfad darf nicht leer sein.");
             }
             Path = gPath;
+        }
+
+        internal bool UpdatePath(string gPath)
+        {
+            if(string.IsNullOrWhiteSpace(gPath))
+                return false;
+            this.Path = gPath;
+            return true;
+        }
+
+        internal bool UpdateDescription(string? gDescription)
+        {
+            if (gDescription == null || string.IsNullOrWhiteSpace(gDescription))
+                return false;
+            this.Description = gDescription;
+            return true;
         }
     }
 }
